@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Message - Page 2</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <div id="overlay" class="overlay">
+        <button onclick="initMusic()" class="start-btn">
+            Click mo this, baby (⁠っ⁠˘⁠з⁠(⁠˘⁠⌣⁠˘⁠ ⁠)
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Happy Birthday Song 🎂🎶Birthday Song for Everyone(MP3_160K)_2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="message-container">
+        <div class="message-box">
+            <header>
+                HAPPY HAPPY HAPPY 19TH BIRTHDAYYYY BABYYYY JHON NERWIN KOOOO!! ❤️❤️
+            </header>
+            <article>
+                GRABE ANG TANDA MO NA, BABY HAHAHHAHAHAHA. PARANG KAILAN LANG PURO KA LANG KALOKOHAN SA BUHAY HAHAHAHAHHAHHAHA. BABY, THIS IS NOT A PERFECT CODE, PERO I WANNA SAY NA IKAW ANG GUSTO KONG MAKASAMA HABANG BUHAY, MY FUTURE HUSBANDDDD. ANG WISH KO AY MAGING HEALTHY KA LANG PALAGI AT BUMAIT KA NA HEHE 🥰. SANA MAKAMIT MO LAHAT NG PANGARAP MO, LALO NA AKO NA MAGING ASAWA MO 🤪🥰. HINDI YUN JOKE. PERO GUSTO KO TALAGA MAKAMIT MO LAHAT NG PANGARAP MO IN LIFE. SANA YUMAMAN KA KAHIT HINDI NA AKO, DAHIL MAGIGING WIFE MO NAMAN AKO EH HWAHHAHAHA. SANA MAGING SUCCESSFUL KA SA BUHAY AT MAGING HAPPY. AYUSIN MO ANG KILAY MO, BABY KO. MAS BAGAY SA'YO NAKANGITI, PROMISE, LALO AKONG NAIINLOVE SA'YO. POGI KA NAMAN TALAGA, NAALALA KO TULOY YUNG UNA KITANG NAKITA, PARANG NAGSTOP ANG SURROUNDINGS HAHAHHAHAHA PERO TOTOO TALAGA. NAKALIMUTAN KO PA NGA SI MARIA NUN 😭. AKALA KO NANANAGINIP LANG AKO NUNG NAKITA KITA, KASI ANG POGI MO SUPER, EVEN NOWWWW. BABYYYY, MAHAL NA MAHAL KITA SOBRA. KUNG ALAM MO LANG KUNG GAANO KITA KAMAHAL 😍. BASTA GUSTO KO MAGKASAMA LANG US PALAGI, SANA NGA. SANA MAG ENJOY KA SA BIRTHDAY MO, BABYYYY. SEE YOUUUUU, MY FUTURE HUSBANDDDD! HAPPY BIRTHDAY ULITTTT! MWUAAAHH! MWUAAAHHHH!😚❤️
+            </article>
+        </div>
+
+        <div class="navigation">
+            <a href="Happy Birthday, baby!.html" class="arrow-btn left-arrow"></a>
+            <a href="page3.html" class="arrow-btn right-arrow"></a>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const overlay = document.getElementById('overlay');
+
+        function initMusic() {
+            audio.play().catch(e => console.log("Play failed"));
+            overlay.style.display = 'none';
+            
+            // Ituloy ang oras kung galing sa ibang page
+            const savedTime = localStorage.getItem('musicTime');
+            if (savedTime) audio.currentTime = parseFloat(savedTime);
+        }
+
+        // I-save ang oras bawat 500ms
+        setInterval(() => {
+            if (!audio.paused) {
+                localStorage.setItem('musicTime', audio.currentTime);
+            }
+        }, 500);
+
+        // Siguraduhin na save bago lumipat
+        document.querySelector('.right-arrow').addEventListener('click', () => {
+            localStorage.setItem('musicTime', audio.currentTime);
+        });
+    </script>
+</body>
+</html>

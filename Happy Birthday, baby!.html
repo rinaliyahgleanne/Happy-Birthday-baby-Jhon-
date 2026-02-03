@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Greeting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="overlay" class="overlay">
+        <button onclick="init()" class="start-btn">Tap to See Your Surprise ❤️</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="Happy Birthday 🎂🎈 dudu 😘_bubududushorts _ytshorts _cartoon _shorts _birthdaycelebration _birthday l(MP3_160K).mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="btnMusic">
+        <source src="ATATA(0).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card-container" id="mainCard" style="display: none;">
+        <div class="card">
+            <p class="date">02/22/2026</p>
+            <div class="main-content">
+                <h1>HAPPY BIRTHDAY,<br>BABY!🎂🎉🎁🎈</h1>
+                <p class="recipient">To: My baby Jhon Nerwin Aga</p>
+            </div>
+            <div class="button-wrapper">
+                <button id="openBtn" onclick="openCard()" class="open-button">Click to open</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const bg = document.getElementById("bgMusic");
+        const btn = document.getElementById("btnMusic");
+        const overlay = document.getElementById("overlay");
+        const card = document.getElementById("mainCard");
+        const openBtn = document.getElementById("openBtn");
+
+        function init() {
+            bg.volume = 0.4;
+            bg.play().catch(e => console.log("Audio play blocked by browser")); 
+            overlay.style.display = "none"; 
+            card.style.display = "flex"; 
+        }
+
+        function openCard() {
+            btn.play(); // Play the ATATA sound
+
+            // Disable button para hindi ma-double click
+            openBtn.disabled = true;
+            openBtn.innerText = "Opening surprise... ❤️";
+            openBtn.classList.add("loading");
+
+            // Wait for 4 seconds (4000ms) before going to page2
+            setTimeout(function() {
+                // Fade out effect
+                document.body.style.opacity = "0";
+                document.body.style.transition = "opacity 1s ease";
+                
+                setTimeout(function() {
+                    window.location.href = "page2.html";
+                }, 1000);
+            }, 3000); // 3s delay + 1s fade = 4s total
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* 1. Base Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Serif', 'Georgia', serif;
+}
+
+body {
+    background: #b8c6db; 
+    background-image: linear-gradient(315deg, #b8c6db 0%, #f5f7fa 74%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* 2. Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #a8b1d8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.start-btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    background-color: #5b6991;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.start-btn:hover { transform: scale(1.1); }
+
+/* 3. Message Container (Page 2) */
+.message-container {
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header {
+    color: #5b6991;
+    font-weight: bold;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    margin-bottom: 20px;
+}
+
+article {
+    line-height: 1.6;
+    color: #333;
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    text-transform: uppercase;
+}
+
+/* 4. Navigation Arrows */
+.navigation {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.arrow-btn {
+    width: 50px;
+    height: 30px;
+    background-color: #5b6991;
+    position: relative;
+    transition: 0.3s;
+}
+
+.left-arrow::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: -15px;
+    border: 30px solid transparent;
+    border-right: 30px solid #5b6991;
+}
+
+.right-arrow::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -15px;
+    border: 30px solid transparent;
+    border-left: 30px solid #5b6991;
+}
+
+/* 5. Page 3 Specifics */
+.birthday-pic {
+    max-width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.restart-wrapper {
+    text-align: center;
+}
+
+.pointer-text {
+    color: #5b6991;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 15px;
+}
+
+.bday-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #5b6991;
+    transition: 0.4s;
+}
+
+.bday-img:hover { transform: rotate(10deg) scale(1.1); }

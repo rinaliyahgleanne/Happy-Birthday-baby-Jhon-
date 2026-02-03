@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise - Page 3</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="Happy Birthday Song 🎂🎶Birthday Song for Everyone(MP3_160K)_2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="birthday-container">
+        <img src="mychu.png" alt="Happy Birthday Chuuu" class="birthday-pic">
+    </div>
+
+    <div class="restart-wrapper">
+        <div class="pointer-text">
+            click here to restart <span class="arrow">➔</span>
+        </div>
+        <a href="Happy Birthday, baby!.html" class="heart-button">
+            <img src="bday.jpg" alt="Heart" class="bday-img">
+        </a>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+
+        window.addEventListener('load', () => {
+            const savedTime = localStorage.getItem('musicTime');
+            if (savedTime) audio.currentTime = parseFloat(savedTime);
+            
+            // Dahil nag-click na siya sa Page 2, gagana na ang autoplay dito
+            audio.play().catch(() => {
+                document.body.addEventListener('click', () => audio.play(), {once:true});
+            });
+        });
+
+        setInterval(() => {
+            if (!audio.paused) localStorage.setItem('musicTime', audio.currentTime);
+        }, 500);
+    </script>
+</body>
+</html>
